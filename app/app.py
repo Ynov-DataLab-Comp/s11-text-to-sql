@@ -3,8 +3,8 @@ import gradio as gr
 from huggingface_hub import hf_hub_download
 from transformers import pipeline
 
-MODEL_ID = "datalab-comp-ynov/s11-text-to-sql-groupeA"            # à adapter
-DATASET_ID = "datalab-comp-ynov/s11-text-to-sql-dataset-groupeA"  # à adapter
+MODEL_ID = "ynov/datalab-s11-text-to-sql-groupeA"            # à adapter
+DATASET_ID = "ynov/datalab-s11-text-to-sql-dataset-groupeA"  # à adapter
 SCHEMA_TXT = open(hf_hub_download(DATASET_ID, "sql/schema.sql", repo_type="dataset"), encoding="utf-8").read()
 SYSTEME = "Tu es un expert PostgreSQL. Réponds uniquement par une requête SQL SELECT valide pour le schéma donné, sans explication."
 gen = pipeline("text-generation", model=MODEL_ID)

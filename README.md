@@ -11,15 +11,15 @@ Transformer une question en français en requête SQL. Lien direct avec la certi
 ## Liens du projet (à compléter)
 | | Lien |
 |---|---|
-| Modèle | https://huggingface.co/datalab-comp-ynov/s11-text-to-sql-groupeA |
-| Dataset | https://huggingface.co/datasets/datalab-comp-ynov/s11-text-to-sql-dataset-groupeA |
-| Space | https://huggingface.co/spaces/datalab-comp-ynov/s11-text-to-sql-groupeA-demo |
+| Modèle | https://huggingface.co/ynov/datalab-s11-text-to-sql-groupeA |
+| Dataset | https://huggingface.co/datasets/ynov/datalab-s11-text-to-sql-dataset-groupeA |
+| Space | https://huggingface.co/spaces/ynov/datalab-s11-text-to-sql-groupeA-demo |
 
 ## Démarrer
 1. Sur GitHub : **Use this template** > owner `Ynov-DataLab-Comp` > nom `s11-text-to-sql-<groupe>`
 2. Cloner le repo, l'ouvrir dans VS Code, puis dans le terminal : `powershell -ExecutionPolicy Bypass -File .\setup.ps1`
    (installe `uv` et la CLI Hugging Face, puis connexion HF avec un token en écriture)
-3. Remplir `projet.env` : `HF_ORG`, `GROUPE`, et `NAMESPACE` (le compte HF dont les crédits paient les GPU)
+3. Remplir `projet.env` : `GROUPE` et `RESOURCE_GROUP_ID` (ID du resource group du labo dans l'orga HF Ynov, donné par le directeur de labo)
 4. Lancer les scripts depuis VS Code : `Ctrl+Shift+P` > **Tasks: Run Task** > tâche `HF Job` (GPU Hugging Face) ou `Local`
 5. Dupliquer le "Modèle de projet" dans Notion et y coller le lien de ce repo
 

@@ -25,10 +25,10 @@ pd.set_option("display.width", 200); pd.set_option("display.max_columns", 30); p
 # Monte PostgreSQL dans le runtime, vérifie que toutes les requêtes gold s'exécutent, puis mesure le modèle de base **sans** fine-tuning.
 
 # Config du groupe : lue dans projet.env (passée par job.ps1 / local.ps1)
-HF_ORG = os.environ.get("HF_ORG", "datalab-comp-ynov")   # défini dans projet.env
+HF_ORG = os.environ.get("HF_ORG", "ynov")   # défini dans projet.env
 GROUPE = os.environ.get("GROUPE", "groupeA")       # défini dans projet.env
-MODEL_ID = f"{HF_ORG}/s11-text-to-sql-{GROUPE}"
-DATASET_ID = f"{HF_ORG}/s11-text-to-sql-dataset-{GROUPE}"
+MODEL_ID = f"{HF_ORG}/datalab-s11-text-to-sql-{GROUPE}"
+DATASET_ID = f"{HF_ORG}/datalab-s11-text-to-sql-dataset-{GROUPE}"
 CHECKPOINT = "Qwen/Qwen2.5-Coder-0.5B-Instruct"   # ou Qwen/Qwen2.5-Coder-1.5B-Instruct
 
 import pandas as pd
