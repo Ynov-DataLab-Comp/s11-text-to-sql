@@ -1,0 +1,11 @@
+question,sql,difficulte
+Combien y a-t-il d'étudiants ?,SELECT COUNT(*) FROM etudiants;,facile
+Quelles sont les villes des campus ?,SELECT ville FROM campus ORDER BY ville;,facile
+Combien d'étudiants sont en alternance ?,SELECT COUNT(*) FROM etudiants WHERE alternance;,facile
+Liste les formations de niveau Mastère.,SELECT nom FROM formations WHERE niveau = 'Mastère';,facile
+Combien d'étudiants y a-t-il par campus ?,"SELECT c.ville, COUNT(e.id) FROM campus c JOIN formations f ON f.campus_id = c.id JOIN etudiants e ON e.formation_id = f.id GROUP BY c.ville ORDER BY c.ville;",moyen
+Quelle est la moyenne générale de chaque formation ?,"SELECT f.nom, f.niveau, ROUND(AVG(n.note), 2) FROM formations f JOIN etudiants e ON e.formation_id = f.id JOIN notes n ON n.etudiant_id = e.id GROUP BY f.id, f.nom, f.niveau ORDER BY f.id;",moyen
+Combien d'absences non justifiées ont été enregistrées ?,SELECT COUNT(*) FROM absences WHERE NOT justifiee;,facile
+Quels sont les 5 étudiants avec le plus d'absences ?,"SELECT e.prenom, e.nom, COUNT(a.id) AS nb FROM etudiants e JOIN absences a ON a.etudiant_id = e.id GROUP BY e.id, e.prenom, e.nom ORDER BY nb DESC, e.id LIMIT 5;",moyen
+Quelle est la note moyenne en SQL avancé ?,"SELECT ROUND(AVG(n.note), 2) FROM notes n JOIN modules m ON m.id = n.module_id WHERE m.nom = 'SQL avancé';",moyen
+Quels étudiants de Metz ont une moyenne supérieure à 14 ?,"SELECT e.prenom, e.nom FROM etudiants e JOIN formations f ON f.id = e.formation_id JOIN campus c ON c.id = f.campus_id JOIN notes n ON n.etudiant_id = e.id WHERE c.ville = 'Metz' GROUP BY e.id, e.prenom, e.nom HAVING AVG(n.note) > 14 ORDER BY e.id;",difficile
